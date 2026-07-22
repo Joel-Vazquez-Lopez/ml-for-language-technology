@@ -6,9 +6,7 @@ This project is meant to help students understand the map before the Machine Lea
 
 ## Goal
 
-The goal is not to replace a machine learning course.
-
-The goal is to make the first steps easier by explaining:
+The goal is to make the first steps easier for Language Technologiest by explaining:
 
 - why machine learning is useful
 - what kinds of tasks ML can solve
@@ -144,4 +142,4 @@ The first focus is:
 
 Students can use this as preparation before Machine Learning in NLP.
 
-The material is designed to make the official course easier to enter, not to replace it.
+The material is designed to make the official course easier to enter. 
