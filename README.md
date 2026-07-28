@@ -1,145 +1,102 @@
 # ML for Language Technology
 
-A lightweight bridge into Machine Learning for NLP, designed for Language Technology / Computational Linguistics students.
+A lightweight video and notebook bridge into Machine Learning for Language Technology students.
 
-This project is meant to help students understand the map before the Machine Learning in NLP course becomes technically demanding. It focuses on short explanations, small notebooks, and simple examples that connect everyday machine learning ideas to language technology.
+This repository is meant to help students understand the main ideas before the Machine Learning in NLP course becomes technically demanding. The material should stay simple, practical, and easy to follow: short videos first, small Colab notebooks when a concrete example helps.
 
 ## Goal
 
-The goal is to make the first steps easier for Language Technologiest by explaining:
+The goal is not to replace the course.
 
-- why machine learning is useful
+The goal is to make the first steps easier by showing:
+
+- why machine learning is useful for language problems
 - what kinds of tasks ML can solve
-- how data becomes examples
-- how language becomes numbers
-- how models learn patterns
-- how predictions are checked
-- why language creates special difficulties
+- how the same basic pipeline appears in different ML problems
+- how examples become data for a model
+- how students can start experimenting in notebooks
 
-## Core Idea
-
-```text
-real-world problem
-    -> data
-    -> representation
-    -> model
-    -> prediction
-    -> checking
-    -> error analysis
-```
-
-## Repository Structure
+## Structure
 
 ```text
 ml-for-language-technology/
 |
 |-- README.md
-|-- docs/
-|   |-- project_overview.md
-|   |-- video_plan.md
-|   `-- notebook_plan.md
 |
 |-- videos/
-|   `-- video_1_what_is_ml/
-|       |-- README.md
-|       |-- script.md
-|       |-- notes.md
-|       `-- slides/
+|   |-- 01_what_is_machine_learning/
+|   `-- 02_ml_tasks/
+|       |-- 01_classification/
+|       |-- 02_regression/
+|       |-- 03_similarity_or_clustering/
+|       |-- 04_ranking_retrieval_or_recommendation/
+|       `-- 05_generation_or_sequence_prediction/
 |
-|-- notebooks/
-|   |-- README.md
-|   |-- 01_what_can_ml_do.ipynb
-|   |-- 02_from_problem_to_dataset.ipynb
-|   |-- 03_text_to_numbers.ipynb
-|   |-- 04_vectors_embeddings.ipynb
-|   `-- 05_learning_evaluation.ipynb
-|
-|-- deep_math/
-|   |-- README.md
-|   |-- linear_algebra/
-|   |-- calculus/
-|   `-- probability_statistics/
-|
-|-- student_handout/
-|   `-- README.md
-|
-`-- assets/
-    |-- images/
-    `-- diagrams/
+`-- notebooks/
+    `-- 02_ml_tasks/
+        |-- 01_classification/
+        |-- 02_regression/
+        |-- 03_similarity_or_clustering/
+        |-- 04_ranking_retrieval_or_recommendation/
+        `-- 05_generation_or_sequence_prediction/
 ```
 
-## Student-Facing Video Pipeline
+## Video Plan
 
-The student-facing material should stay lightweight. Most videos should be around 8-12 minutes.
+### 1. What Is Machine Learning?
 
-### Core Videos
+This first video gives students a mental model of machine learning before formulas, loss functions, vectors, or evaluation metrics appear.
 
-1. **What is machine learning, and why do Language Technology students need it?**
-2. **What kinds of tasks can ML solve?**
-3. **From problem to dataset to model**
-4. **Text to numbers: tokens, IDs, and vectors**
-5. **What does it mean for a model to learn?**
-6. **How do we know if a model works?**
+It should explain:
 
-### Optional Supporting Videos
+- a simple everyday problem
+- why rules can become difficult
+- the basic idea of learning from examples
+- the general ML pipeline
+- where this appears in Language Technology
 
-- working with Colab, VS Code, notebooks, and server folders
-- vectors, embeddings, Euclidean distance, and cosine similarity
-- PyTorch `Dataset` and `DataLoader`
-- linguistic error analysis
+### 2. ML Task Types
 
-## ML Task Families
+The second section is divided into five short videos. Each video introduces one task type with a small, concrete example.
 
-The project introduces ML through everyday task types before connecting them to NLP.
+1. **Classification**
+   - Question: Which category does this belong to?
+   - Example: choosing whether a short message asks for study help, technical help, deadline help, or general information.
 
-| Task family | Question | Everyday example | Language Technology example |
-|---|---|---|---|
-| Classification | Which category? | Sorting fruit | POS tagging, topic classification |
-| Regression | What number? | Predicting rent | Readability score |
-| Clustering / similarity | Which things are close? | Grouping songs | Document clustering |
-| Ranking / retrieval | Which comes first? | Ranking restaurants | Search, RAG retrieval |
-| Recommendation | What should we suggest? | Music recommendation | Learning-resource recommendation |
-| Generation | What can we create? | Meal plan | Summarization, translation, dialogue |
-| Sequence prediction | What comes next? | Next song | Next-token prediction |
-| Anomaly detection | What is unusual? | Strange transaction | Spam or unsafe output |
+2. **Regression**
+   - Question: What number should we predict?
+   - Example: estimating how difficult a text is to read.
+
+3. **Similarity or Clustering**
+   - Question: Which things are close to each other?
+   - Example: grouping similar questions or finding similar texts.
+
+4. **Ranking, Retrieval, or Recommendation**
+   - Question: Which result should come first?
+   - Example: choosing the most relevant answer, resource, or document.
+
+5. **Generation or Sequence Prediction**
+   - Question: What should come next, or what text should be produced?
+   - Example: predicting the next word, creating a short answer, or rewriting text.
 
 ## Notebooks
 
-The notebooks are small guided examples. They should not feel like heavy tutorials.
+Notebooks are added only when they support a video with a practical example.
 
-Planned notebooks:
+The first notebook for this section is:
 
-1. **What can ML do?**
-   - everyday mini examples of different ML task families
-2. **From problem to dataset**
-   - examples, labels, features, train/test split
-3. **Text to numbers**
-   - tokenization, vocabulary, token IDs, simple vectors
-4. **Vectors and embeddings**
-   - one-hot vectors, embeddings, distance, similarity
-5. **Learning and evaluation**
-   - prediction, mistakes, repeated improvement, checking results
+- `notebooks/02_ml_tasks/01_classification/`
 
-## Deep Math Track
-
-The deeper math notes are mainly for building stronger understanding behind the simple explanations.
-
-Planned areas:
-
-- linear algebra for vectors and embeddings
-- calculus for learning and gradient descent
-- probability/statistics for prediction and evaluation
+Each notebook should stay small enough for students to explore at their own pace in Colab.
 
 ## Status
 
 Work in progress.
 
-The first focus is:
-
-> Video 1: What is machine learning, and why do Language Technology students need it?
+Final videos and notebooks will be added as they are prepared.
 
 ## Intended Use
 
 Students can use this as preparation before Machine Learning in NLP.
 
-The material is designed to make the official course easier to enter. 
+The material is designed to make the official course easier to enter.
