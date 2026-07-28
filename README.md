@@ -6,8 +6,6 @@ This repository is meant to help students understand the main ideas before the M
 
 ## Goal
 
-The goal is not to replace the course.
-
 The goal is to make the first steps easier by showing:
 
 - why machine learning is useful for language problems
