@@ -6,7 +6,7 @@ The goal is not to replace a full ML course. It is to make the first contact wit
 
 **Intuition first, details later.** Every video takes one idea, shows it working on a tiny example, and hands you a notebook to play with.
 
-**Watch on YouTube:** [youtube.com/@joelvazquez8256](https://www.youtube.com/@joelvazquez8256)
+**Watch on YouTube:** [youtube.com/@joelvazquez-AI](https://www.youtube.com/@joelvazquez-AI)
 
 ## Start here
 
@@ -32,7 +32,7 @@ The goal is not to replace a full ML course. It is to make the first contact wit
 | 3.2 | Part 2: numbers, baseline, model | same notebook | [script](scripts/03_full_pipeline/video_3_2_numbers_baseline_model.md) |
 | 3.3 | Part 3: is the model good? | same notebook | [script](scripts/03_full_pipeline/video_3_3_is_the_model_good.md) |
 
-Video links will be added here as each episode goes up on [the YouTube channel](https://www.youtube.com/@joelvazquez8256).
+Video links will be added here as each episode goes up on [the YouTube channel](https://www.youtube.com/@joelvazquez-AI).
 
 The five task notebooks are intentionally small. Each one shows a different kind of answer an ML system can give:
 
