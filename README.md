@@ -1,71 +1,38 @@
 # ML for Language Technology
 
-A small bridge project for students who are about to meet Machine Learning in Language Technology.
+Short, visual explanations of machine learning for Language Technology and Computational Linguistics students, with a notebook for every idea so you can try it yourself.
 
-The goal is not to replace a full ML course. The goal is to make the first contact with ML feel less sudden by giving students a simple map first: what ML is, what kinds of problems it can solve, and how a complete ML workflow fits together.
+The goal is not to replace a full ML course. It is to make the first contact with ML feel less sudden: a simple map first (what ML is, what kinds of problems it solves, how a full workflow fits together), then, step by step, all the way down to building a neural network and a transformer from scratch.
 
-## Who This Is For
+**Intuition first, details later.** Every video takes one idea, shows it working on a tiny example, and hands you a notebook to play with.
 
-This material is mainly for Language Technology / Computational Linguistics students who already know some Python and NLP basics, but may not yet feel comfortable with machine learning.
+## Start here
 
-It is meant to help with questions like:
+1. Watch **Episode 0** (git and GitHub) and **Episode 0.9** (Jupyter notebooks).
+2. Open [`notebook_0_your_first_notebook.ipynb`](notebooks/00_getting_started/notebook_0_your_first_notebook.ipynb) in Colab, using the button in the table below. Nothing to install.
+3. Then follow the videos in order. Each one points to its notebook.
 
-- What is machine learning actually doing?
-- What kind of answer does a model produce?
-- Why do different ML tasks feel related?
-- How does data go into a model and come out as a prediction?
-- Where do these ideas appear later in NLP and Language Technology?
+## The student bridge (Layer 1)
 
-## Current Structure
+| # | Video | Notebook | Script |
+| --- | --- | --- | --- |
+| 0 | Git and GitHub, explained visually | – | [script](scripts/00_getting_started/episode_0_git_and_github.md) |
+| 0.5 | Everyday git commands (and the ones that can hurt) | [git playground](playgrounds/git/) | [script](scripts/00_getting_started/episode_0_5_everyday_git_commands.md) |
+| 0.9 | Jupyter notebooks: run your first cell | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/notebooks/00_getting_started/notebook_0_your_first_notebook.ipynb) | [script](scripts/00_getting_started/episode_0_9_jupyter_notebooks.md) |
+| 1 | What is machine learning? | – | [script](scripts/01_what_is_machine_learning/video_1_what_is_machine_learning.md) |
+| 2.1 | Classification: which category? | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/notebooks/02_ml_tasks/01_classification/notebook_1_classification.ipynb) | [script](scripts/02_ml_tasks/video_2_1_classification.md) |
+| 2.2 | Regression: what number? | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/notebooks/02_ml_tasks/02_regression/notebook_2_regression.ipynb) | [script](scripts/02_ml_tasks/video_2_2_regression.md) |
+| 2.3 | Similarity and clustering: which are alike? | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/notebooks/02_ml_tasks/03_similarity_or_clustering/notebook_3_similarity_and_clustering.ipynb) | [script](scripts/02_ml_tasks/video_2_3_similarity_and_clustering.md) |
+| 2.4 | Decision trees: which questions to ask? | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/notebooks/02_ml_tasks/04_decision_trees/notebook_4_decision_trees.ipynb) | [script](scripts/02_ml_tasks/video_2_4_decision_trees.md) |
+| 2.5 | Generation: what comes next? | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/notebooks/02_ml_tasks/05_generation_or_sequence_prediction/notebook_5_generation_sequence_prediction.ipynb) | [script](scripts/02_ml_tasks/video_2_5_generation.md) |
+| 2.6 | Putting the pieces together | – | [script](scripts/02_ml_tasks/video_2_6_putting_the_pieces_together.md) |
+| 3.1 | First ML pipeline, part 1: the problem and the data | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/notebooks/03_full_pipeline/from_data_to_decisions_first_ml_pipeline.ipynb) | [script](scripts/03_full_pipeline/video_3_1_problem_and_data.md) |
+| 3.2 | Part 2: numbers, baseline, model | same notebook | [script](scripts/03_full_pipeline/video_3_2_numbers_baseline_model.md) |
+| 3.3 | Part 3: is the model good? | same notebook | [script](scripts/03_full_pipeline/video_3_3_is_the_model_good.md) |
 
-```text
-ml-for-language-technology/
-|
-|-- README.md
-|
-|-- videos/
-|   |-- 01_what_is_machine_learning/
-|   |   `-- video_1_what_is_machine_learning.key
-|   |
-|   `-- 02_ml_tasks/
-|       `-- video_2_summary.key
-|
-|-- notebooks/
-|   |-- 02_ml_tasks/
-|   |   |-- 01_classification/
-|   |   |-- 02_regression/
-|   |   |-- 03_similarity_or_clustering/
-|   |   |-- 04_decision_trees/
-|   |   `-- 05_generation_or_sequence_prediction/
-|   |
-|   `-- 03_full_pipeline/
-|
-`-- scripts/
-```
+Video links will be added here as each episode goes up on YouTube.
 
-## Suggested Order
-
-### 1. What Is Machine Learning?
-
-Start with:
-
-- `videos/01_what_is_machine_learning/video_1_what_is_machine_learning.key`
-
-This introduces the basic idea:
-
-> Machine learning learns useful patterns from examples when writing every rule by hand becomes too limited.
-
-### 2. What Can Machine Learning Do?
-
-Then move through the five small notebooks:
-
-1. `notebooks/02_ml_tasks/01_classification/`
-2. `notebooks/02_ml_tasks/02_regression/`
-3. `notebooks/02_ml_tasks/03_similarity_or_clustering/`
-4. `notebooks/02_ml_tasks/04_decision_trees/`
-5. `notebooks/02_ml_tasks/05_generation_or_sequence_prediction/`
-
-These notebooks are intentionally small. Each one shows a different kind of output a machine learning system can produce:
+The five task notebooks are intentionally small. Each one shows a different kind of answer an ML system can give:
 
 | Notebook | Main question |
 | --- | --- |
@@ -75,84 +42,66 @@ These notebooks are intentionally small. Each one shows a different kind of outp
 | Decision Trees | Which questions help us make a decision? |
 | Generation / Sequence Prediction | What comes next? |
 
-After the notebooks, use:
-
-- `videos/02_ml_tasks/video_2_summary.key`
-
-This closes the section by showing that later ML and NLP topics often reuse these same task shapes with more powerful methods.
-
-### 3. From Data to Decisions
-
-Then use:
-
-- `notebooks/03_full_pipeline/from_data_to_decisions_first_ml_pipeline.ipynb`
-
-The first five notebooks show separate task types. This notebook shows one fuller workflow:
+The full pipeline notebook then puts everything together in one workflow:
 
 ```text
 problem -> data -> representation -> train/test split -> model -> prediction -> evaluation -> improvement
 ```
 
-This is the point where the material becomes a little more serious, but still tries to keep the explanation beginner-friendly.
+## Practice without risk: the git playground
 
-## Planned Extensions
+[`playgrounds/git/`](playgrounds/git/) is a git simulator that runs in the browser. You type real git commands, watch the commit graph, branches and a pretend GitHub update live, and try the dangerous ones (`reset --hard`, `push --force`) where nothing can break. Download `playgrounds/git/index.html` and open it in any browser, or use the hosted version once GitHub Pages is switched on for this repository.
 
-This project can grow in three layers.
+## Running the notebooks on your own computer
 
-### Layer 1: Student Bridge
+Colab needs nothing installed. To run everything locally instead:
 
-The current material belongs here.
+```bash
+git clone https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology.git
+cd ml-for-language-technology
+pip install -r requirements.txt
+jupyter lab
+```
 
-Purpose:
+Before experimenting, make your own copy of a notebook (for example `my_notebook_1.ipynb`), so `git pull` can bring in course updates without merge conflicts.
 
-- make ML less scary before the course
-- explain the main task types
-- show the full pipeline once
-- keep the language simple and practical
+## Repository layout
 
-### Layer 2: Deep Understanding
+```text
+ml-for-language-technology/
+|-- notebooks/        practice notebooks, one folder per section
+|   |-- 00_getting_started/
+|   |-- 02_ml_tasks/
+|   `-- 03_full_pipeline/
+|-- scripts/          narration scripts for every video, scene by scene
+|-- videos/           slide decks used in the videos
+|-- playgrounds/      interactive pages (git playground)
+|-- docs/             roadmap and the papers series
+`-- requirements.txt
+```
 
-This layer will go deeper into the maths and mechanics behind ML.
+## What comes next
 
-Possible topics:
+The project grows in three layers, plus two extra series:
 
-- vectors and matrices
-- distance and similarity
-- baselines
-- train/test split
-- loss functions
-- gradient descent
-- logistic regression by hand
-- neural networks by hand
-- backpropagation
-- embeddings
-- attention
-- transformers by hand
-- evaluation metrics
-- TF-IDF
-- overfitting and regularisation
+- **Layer 1 · Student bridge** (this page): what ML is, the main task types, one full pipeline.
+- **Layer 2 · Deep understanding:** the maths toolkit, data done properly, classic models rebuilt from scratch, a neural network from scratch, embeddings and language models, and a small transformer built and trained piece by piece.
+- **Layer 3 · Language Technology projects:** language identification, sentiment analysis, document and semantic search, NER, a tiny autocomplete, a small RAG system and more.
+- **Papers that shaped NLP and AI:** landmark papers explained right after you have built their idea yourself, then an ongoing series of interesting papers.
+- **AI specialization:** AI beyond language, using AI well, and AI and society.
 
-### Layer 3: Language Technology Projects
+The full plan is in [`docs/roadmap.md`](docs/roadmap.md), and the paper list in [`docs/papers.md`](docs/papers.md).
 
-This layer will apply ML to practical Language Technology problems.
+## Who this is for
 
-Possible projects:
+Mainly Language Technology / Computational Linguistics students who know some Python and NLP basics but do not yet feel comfortable with machine learning. It is meant to help with questions like:
 
-- text classification
-- POS tagging
-- named entity recognition
-- document search with TF-IDF
-- semantic search with embeddings
-- text clustering for topic discovery
-- small RAG system
-- language identification
-- readability prediction
-- sentiment analysis with baseline vs ML model
-- tiny autocomplete system
-- NLP model error analysis
+- What is machine learning actually doing?
+- What kind of answer does a model produce?
+- Why do different ML tasks feel related?
+- How does data go into a model and come out as a prediction?
+- Where do these ideas appear later in NLP and Language Technology?
 
 ## Status
 
-The first bridge version is in progress and already contains the introduction, the five task notebooks, the Section 2 summary, and one full pipeline notebook.
-
-Some wording and small notebook details may still be polished before final recording.
+Layer 1 is complete in draft: 13 videos with temporary narration, all notebooks, and the git playground. Final narration and YouTube uploads come next, then the first batch of Layer 2.

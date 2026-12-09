@@ -1,0 +1,11 @@
+# Everything the course notebooks need, for running them on your own computer.
+# Install with:  pip install -r requirements.txt
+# (Google Colab already has most of these; the notebooks install anything missing.)
+
+jupyterlab
+pandas
+scikit-learn
+matplotlib
+nltk
+graphviz        # also needs the Graphviz program itself: https://graphviz.org/download/
+ucimlrepo
