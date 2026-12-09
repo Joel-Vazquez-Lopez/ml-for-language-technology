@@ -8,6 +8,8 @@ The goal is not to replace a full ML course. It is to make the first contact wit
 
 **Watch on YouTube:** [youtube.com/@joelvazquez-AI](https://www.youtube.com/@joelvazquez-AI)
 
+**Try git without breaking anything:** [open the git playground](https://joel-vazquez-lopez.github.io/ml-for-language-technology/playgrounds/git/) (runs in your browser, nothing to install)
+
 ## Start here
 
 1. Watch **Episode 0** (git and GitHub) and **Episode 0.9** (Jupyter notebooks).
@@ -19,7 +21,7 @@ The goal is not to replace a full ML course. It is to make the first contact wit
 | # | Video | Notebook | Script |
 | --- | --- | --- | --- |
 | 0 | Git and GitHub, explained visually | – | [script](scripts/00_getting_started/episode_0_git_and_github.md) |
-| 0.5 | Everyday git commands (and the ones that can hurt) | [git playground](playgrounds/git/) | [script](scripts/00_getting_started/episode_0_5_everyday_git_commands.md) |
+| 0.5 | Everyday git commands (and the ones that can hurt) | [git playground](https://joel-vazquez-lopez.github.io/ml-for-language-technology/playgrounds/git/) | [script](scripts/00_getting_started/episode_0_5_everyday_git_commands.md) |
 | 0.9 | Jupyter notebooks: run your first cell | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/notebooks/00_getting_started/notebook_0_your_first_notebook.ipynb) | [script](scripts/00_getting_started/episode_0_9_jupyter_notebooks.md) |
 | 1 | What is machine learning? | – | [script](scripts/01_what_is_machine_learning/video_1_what_is_machine_learning.md) |
 | 2.1 | Classification: which category? | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/notebooks/02_ml_tasks/01_classification/notebook_1_classification.ipynb) | [script](scripts/02_ml_tasks/video_2_1_classification.md) |
@@ -52,7 +54,7 @@ problem -> data -> representation -> train/test split -> model -> prediction -> 
 
 ## Practice without risk: the git playground
 
-[`playgrounds/git/`](playgrounds/git/) is a git simulator that runs in the browser. You type real git commands, watch the commit graph, branches and a pretend GitHub update live, and try the dangerous ones (`reset --hard`, `push --force`) where nothing can break. Download `playgrounds/git/index.html` and open it in any browser, or use the hosted version once GitHub Pages is switched on for this repository.
+[The git playground](https://joel-vazquez-lopez.github.io/ml-for-language-technology/playgrounds/git/) is a git simulator that runs in the browser. You type real git commands, watch the commit graph, branches and a pretend GitHub update live, and try the dangerous ones (`reset --hard`, `push --force`) where nothing can break. Open it from the link above, or download [`playgrounds/git/index.html`](playgrounds/git/index.html) and open it in any browser, even offline.
 
 ## Running the notebooks on your own computer
 
