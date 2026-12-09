@@ -11,3 +11,12 @@ outputs/
 
 # Generated inspection files
 *.inspect.ndjson
+
+# Data and secrets never belong in the repository (see Episode 0.5)
+data/
+.env
+*.env
+
+# Rendered video files live on YouTube, not in git
+*.mp4
+*.mov
