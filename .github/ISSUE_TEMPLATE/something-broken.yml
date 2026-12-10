@@ -1,0 +1,18 @@
+name: Something is broken
+description: A notebook cell fails, a link is dead, or something in a video is wrong.
+labels: ["bug"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where?
+      placeholder: "e.g. notebook_2_regression.ipynb, cell 7"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens?
+      description: Paste the error message if there is one.
+    validations:
+      required: true

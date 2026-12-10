@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Ask a question
+    url: https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/discussions/categories/q-a
+    about: Questions about a video or notebook go to Discussions, where answers help everyone.
+  - name: Propose an idea or a specialization
+    url: https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/discussions/categories/ideas
+    about: Suggest a new episode or a track you'd like to build.

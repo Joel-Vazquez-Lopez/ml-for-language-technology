@@ -1,0 +1,30 @@
+title: "[Question] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for asking. A little context makes it much easier to help.
+  - type: input
+    id: where
+    attributes:
+      label: Which video or notebook?
+      placeholder: "e.g. Video 2.3 / notebook_3_similarity_and_clustering.ipynb"
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: What did you expect, and what happened instead? If there is an error, paste the last lines of it.
+    validations:
+      required: true
+  - type: dropdown
+    id: running
+    attributes:
+      label: Where are you running the notebook?
+      options:
+        - Google Colab
+        - Jupyter on my own computer
+        - VS Code
+        - Not running it, just watching

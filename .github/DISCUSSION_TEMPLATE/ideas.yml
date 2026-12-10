@@ -1,0 +1,20 @@
+title: "[Idea] "
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to add?
+      description: A new episode, a specialization track, a dataset, a better explanation...
+    validations:
+      required: true
+  - type: textarea
+    id: builds-on
+    attributes:
+      label: What does it build on?
+      description: Which core episodes should a learner know first?
+  - type: checkboxes
+    id: build-it
+    attributes:
+      label: Would you build it?
+      options:
+        - label: I'd like to build this myself in a fork

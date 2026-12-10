@@ -81,6 +81,8 @@ ml-for-language-technology/
 |-- videos/           slide decks used in the videos
 |-- playgrounds/      interactive pages (git playground)
 |-- docs/             roadmap and the papers series
+|-- specializations/  community tracks, plus a template to start your own
+|-- CONTRIBUTING.md   how to ask, fix and build
 `-- requirements.txt
 ```
 
@@ -96,6 +98,16 @@ The project grows in three layers, plus two extra series:
 
 The full plan is in [`docs/roadmap.md`](docs/roadmap.md), and the paper list in [`docs/papers.md`](docs/papers.md).
 
+## Questions
+
+Stuck on a notebook, or something in a video didn't click? Ask in [Discussions → Q&A](https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/discussions/categories/q-a). Answers there stay findable for everyone who gets stuck in the same place. Found something broken? [Open an issue](https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/issues/new/choose).
+
+## Make it your own
+
+The core course is the shared foundation. If you want to go further in one direction (a field, a language, a kind of model), build a **specialization**: fork the repository, copy [`specializations/_template/`](specializations/_template/), and grow your own track on top of the course. Tracks can stay in your fork, or come back here through a pull request.
+
+See [`specializations/`](specializations/) for the current tracks and [CONTRIBUTING.md](CONTRIBUTING.md) for how it works. Not sure an idea fits? Propose it in [Discussions → Ideas](https://github.com/Joel-Vazquez-Lopez/ml-for-language-technology/discussions/categories/ideas).
+
 ## Who this is for
 
 Mainly Language Technology / Computational Linguistics students who know some Python and NLP basics but do not yet feel comfortable with machine learning. It is meant to help with questions like:
@@ -105,6 +117,11 @@ Mainly Language Technology / Computational Linguistics students who know some Py
 - Why do different ML tasks feel related?
 - How does data go into a model and come out as a prediction?
 - Where do these ideas appear later in NLP and Language Technology?
+
+## Licence and credits
+
+- **Code:** [MIT](LICENSE). **Everything else** (notebook text, scripts, slides, docs, videos): [CC BY 4.0](LICENSE-CONTENT.md). Reuse it in your own teaching; just give credit.
+- **Mushroom data** (full pipeline notebook): Mushroom [Dataset]. (1981). UCI Machine Learning Repository. https://doi.org/10.24432/C5959T, licensed under CC BY 4.0.
 
 ## Status
 
