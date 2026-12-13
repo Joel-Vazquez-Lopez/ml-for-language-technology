@@ -8,7 +8,7 @@ The goal is not to replace a full ML course. It is to make the first contact wit
 
 **Watch on YouTube:** [youtube.com/@joelvazquez-AI](https://www.youtube.com/@joelvazquez-AI)
 
-**Try git without breaking anything:** [open the git playground](https://joel-vazquez-lopez.github.io/ml-for-language-technology/playgrounds/git/) (runs in your browser, nothing to install)
+**Try git without breaking anything:** [open the git playground](https://joel-vazquez-lopez.github.io/ml-for-language-technology/playgrounds/git/) (runs in your browser, nothing to install), and keep the [git commands cheat sheet](docs/git-cheatsheet.md) next to it
 
 **Recommended videos:** [beginner-friendly videos by other creators](docs/recommended-videos.md), matched to each episode
 
@@ -57,7 +57,7 @@ problem -> data -> representation -> train/test split -> model -> prediction -> 
 
 ## Practice without risk: the git playground
 
-[The git playground](https://joel-vazquez-lopez.github.io/ml-for-language-technology/playgrounds/git/) is a git simulator that runs in the browser. You type real git commands, watch the commit graph, branches and a pretend GitHub update live, and try the dangerous ones (`reset --hard`, `push --force`) where nothing can break. Open it from the link above, or download [`playgrounds/git/index.html`](playgrounds/git/index.html) and open it in any browser, even offline.
+[The git playground](https://joel-vazquez-lopez.github.io/ml-for-language-technology/playgrounds/git/) is a git simulator that runs in the browser. You type real git commands, watch the commit graph, branches and a pretend GitHub update live, and try the dangerous ones (`reset --hard`, `push --force`) where nothing can break. Open it from the link above, or download [`playgrounds/git/index.html`](playgrounds/git/index.html) and open it in any browser, even offline. The terminal behaves like a normal one (`ls`, `cd`, `cat`, `touch`, Tab completion, arrow keys for history), and the [git commands cheat sheet](docs/git-cheatsheet.md) lists every useful command, including the ones the playground does not simulate.
 
 ## Running the notebooks on your own computer
 

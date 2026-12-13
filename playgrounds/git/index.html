@@ -8,12 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@700&family=Fira+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a friendly lab bench for beginners; calm, clear, never scary except where it should be.
-   IDEA: a page from a printed course reader with a working terminal on it: paper, ink, a blue pen, a red pen.
-   PICTURE: the live commit graph, drawn like the videos (green main, orange branches, blue GitHub, red for lost work).
-   COLOUR and TYPE: paper ground, near-black ink, blue ballpoint, red pen for danger, highlighter for emphasis; Bitter + Fira Sans + IBM Plex Mono.
-   LAYOUT: terminal left, graph + files right; missions and the risk cheat sheet below. Stacks on phones. */
-:root{color-scheme:light dark;--bg:light-dark(#f4f3ef,#1d1c1a);--panel:light-dark(#ffffff,#262522);--panel2:light-dark(#ebe9e3,#2f2d29);--ink:light-dark(#1c1c1f,#ecebe6);--mut:light-dark(#6f6c66,#a8a49c);--line:light-dark(#d3cfc6,#45423c);--teal:light-dark(#1e7a4c,#5cb88a);--orange:light-dark(#c25e14,#e08a4a);--blue:light-dark(#2445b5,#8aa2f0);--coral:light-dark(#c3282b,#f07a70);--yellow:light-dark(#8f6400,#e0b84a);--hl:light-dark(#ffe066,#6b5a12)}
+/* A plain page with a real-looking terminal on it. Colours come from the painted ceiling in the channel banner:
+   green for main and success, ochre for other branches and warnings, vermilion for danger, slate for GitHub. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f4,#1b1b19);--panel:light-dark(#ffffff,#242422);--panel2:light-dark(#ececE8,#2e2e2b);--ink:light-dark(#1e1e1c,#ecebe6);--mut:light-dark(#686762,#a6a49d);--line:light-dark(#d6d6d1,#42413d);--teal:light-dark(#2f5a45,#7fb08f);--orange:light-dark(#a8761e,#d9a65a);--blue:light-dark(#3f5b7a,#8fa9c9);--coral:light-dark(#a63a28,#e07a64);--yellow:light-dark(#806015,#d9b860);
+  --tbg:#171716;--tfg:#dad8d2;--tdim:#8c8a84;--tgreen:#8fc29a;--tred:#e57b66;--tochre:#d9ae62;--tslate:#93aecf}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Fira Sans',system-ui,sans-serif;overflow-x:clip}
@@ -29,18 +27,18 @@ code,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
 <style>
 header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;max-width:1400px;margin:0 auto}
 h1{font-family:Bitter,Georgia,serif;font-size:clamp(32px,4vw,48px);line-height:1.05;margin:0;text-wrap:balance;font-weight:700}
-h1 span{background:linear-gradient(transparent 55%,var(--hl) 55%,var(--hl) 92%,transparent 92%);padding:0 4px}
 .sub{color:var(--mut);margin:6px 0 0;max-width:62ch}
+.sub a{color:var(--ink);text-decoration-color:var(--line);text-underline-offset:3px}
 .tools{display:flex;flex-wrap:wrap;gap:8px}
-.btn{min-height:44px;padding:0 16px;border-radius:6px;border:1.5px solid var(--ink);background:var(--panel);color:var(--ink);font-weight:500}
+.btn{min-height:44px;padding:0 16px;border-radius:4px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:500}
 .btn.blue{border-color:var(--blue);color:var(--blue)}
 .btn.warn{border-color:var(--coral);color:var(--coral)}
 </style>
 <div class="band" style="padding-bottom:0">
 <header>
   <div>
-    <h1>Git <span>playground</span></h1>
-    <p class="sub">Type real git commands and watch what happens. Nothing here can break your computer, and the rewind button undoes anything.</p>
+    <h1>Git playground</h1>
+    <p class="sub">Type real git commands and watch what happens. Nothing here can break your computer, and the rewind button undoes anything. The <a href="#appendix">list of useful git commands</a> is at the bottom.</p>
   </div>
   <div class="tools">
     <button class="btn blue" id="mate">Teammate pushes a commit</button>
@@ -53,56 +51,46 @@ h1 span{background:linear-gradient(transparent 55%,var(--hl) 55%,var(--hl) 92%,t
 <style>
 .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;max-width:1400px;margin:0 auto}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
-.term{background:var(--panel);color:var(--ink);border-radius:6px;border:1.5px solid var(--ink);display:flex;flex-direction:column;height:min(640px,78vh);min-height:420px;overflow:hidden}
-.bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1.5px solid var(--line);color:var(--mut);font-size:13px}
-.dot{display:none}
-#out{flex:1;overflow-y:auto;padding:14px 16px;font:14px/1.6 "IBM Plex Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
-#out .cmd{color:var(--ink)}#out .cmd b{color:var(--blue);font-weight:600}
-#out .o{color:var(--mut)}#out .ok{color:var(--teal)}#out .add{color:var(--teal)}#out .del{color:var(--coral)}
-#out .hint{color:var(--yellow)}#out .info{color:var(--blue)}
-.badge{display:inline-block;padding:0 6px;border-radius:3px;font-size:12px;font-weight:600;margin-right:8px;font-family:'Fira Sans',sans-serif;letter-spacing:.02em}
-.b-safe{border:1.5px solid var(--teal);color:var(--teal)}.b-careful{border:1.5px solid var(--yellow);color:var(--yellow)}.b-danger{background:var(--coral);color:#fff}
-.risk{border:1.5px solid;padding:6px 10px;margin:6px 0;border-radius:4px}
-.risk.careful{border-color:var(--yellow);background:color-mix(in srgb,var(--hl) 35%,transparent);color:var(--ink)}
-.risk.danger{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 9%,transparent);color:var(--ink)}
-.inrow{display:flex;align-items:center;gap:10px;padding:10px 16px;border-top:1.5px solid var(--line);font-family:"IBM Plex Mono",monospace}
-.inrow span{color:var(--blue);white-space:nowrap}
-#cmd{flex:1;background:transparent;border:0;color:var(--ink);font:16px "IBM Plex Mono",monospace;min-height:40px}
+.term{background:var(--tbg);color:var(--tfg);border-radius:8px;border:1px solid #000;display:flex;flex-direction:column;height:min(640px,78vh);min-height:420px;overflow:hidden}
+.bar{display:flex;align-items:center;justify-content:center;padding:8px 12px;background:#242422;color:var(--tdim);font:12px "IBM Plex Mono",monospace;border-bottom:1px solid #000}
+#out{flex:1;overflow-y:auto;padding:12px 14px;font:14px/1.55 "IBM Plex Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;cursor:text}
+#out .o,#out .cmd{color:var(--tfg)}#out .ok,#out .add{color:var(--tgreen)}#out .del,#out .danger{color:var(--tred)}
+#out .hint,#out .warn{color:var(--tochre)}#out .info{color:var(--tslate)}#out .note{color:var(--tdim)}#out .danger{font-weight:600}
+#out .dir{color:var(--tslate);font-weight:600}
+.pu{color:var(--tgreen)}.pp{color:var(--tochre)}.pb{color:var(--tslate)}
+.inrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:0}
+.inrow #prompt{white-space:pre-wrap}
+#cmd{flex:1 1 12ch;background:transparent;border:0;color:var(--tfg);font:inherit;padding:0;margin:0;min-height:22px;caret-color:var(--tgreen)}
 #cmd:focus-visible{outline:none}
-.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 12px}
-@media(max-width:600px){.chips{flex-wrap:nowrap;overflow-x:auto}.chip{flex:none}}
-.chip{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:4px;padding:5px 9px;font:13px "IBM Plex Mono",monospace;min-height:34px}
+.chips{display:flex;align-items:baseline;gap:2px 14px;flex-wrap:wrap;padding:8px 14px 10px;border-top:1px solid #2c2c2a;font:12px "IBM Plex Mono",monospace;color:var(--tdim)}
+.chip{background:none;border:0;padding:2px 0;color:var(--tfg);font:inherit;text-decoration:underline;text-decoration-color:#4a4a46;text-underline-offset:3px;line-height:1.9}
+.chip:hover{color:#fff}
 </style>
 <div class="band">
 <div class="grid">
   <section class="term" aria-label="Terminal">
-    <div class="bar"><span class="dot" style="background:#ff6b6b"></span><span class="dot" style="background:#ffd166"></span><span class="dot" style="background:#3dd6b5"></span><span style="margin-left:8px">ml-for-language-technology</span></div>
-    <div id="out" role="log" aria-live="polite"></div>
+    <div class="bar">student@laptop: ~/ml-for-language-technology &mdash; bash</div>
+    <div id="out" role="log" aria-live="polite"><form class="inrow" id="form"><span id="prompt"></span><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type a command"></form></div>
     <div class="chips" id="chips"></div>
-    <form class="inrow" id="form"><span id="prompt">(main) $</span><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type a command" placeholder="try: git status"></form>
   </section>
 
 <style>
 .side{display:flex;flex-direction:column;gap:18px}
-.card{background:var(--panel);border:1.5px solid var(--ink);border-radius:6px;padding:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px}
 .card h2{font-family:Bitter,Georgia,serif;font-size:20px;margin:0 0 4px}
 .card .note{color:var(--mut);font-size:14px;margin:0 0 10px}
-.gwrap{overflow-x:auto;border-radius:4px;background:var(--bg);background-image:linear-gradient(color-mix(in srgb,var(--blue) 6%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--blue) 6%,transparent) 1px,transparent 1px);background-size:30px 30px;border:1px solid var(--line)}
+.gwrap{overflow-x:auto;border-radius:4px;background:var(--bg);border:1px solid var(--line)}
 #graph{display:block;height:250px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut);margin-top:10px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 .files{display:grid;gap:6px}
 .file{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:4px;border:1px solid var(--line);background:var(--panel2);text-align:left;color:var(--ink);min-height:44px;width:100%}
 .file .n{flex:1;font-family:"IBM Plex Mono",monospace;font-size:14px;overflow-wrap:anywhere}
-.tag{font-size:12px;font-weight:600;padding:1px 6px;border-radius:3px;white-space:nowrap}
-.t-mod{color:var(--orange);background:color-mix(in srgb,var(--orange) 14%,transparent)}
-.t-stg{color:var(--teal);background:color-mix(in srgb,var(--teal) 14%,transparent)}
-.t-new{color:var(--blue);background:color-mix(in srgb,var(--blue) 14%,transparent)}
-.t-ign{color:var(--mut);background:color-mix(in srgb,var(--mut) 14%,transparent)}
-.t-con{color:var(--coral);background:color-mix(in srgb,var(--coral) 16%,transparent)}
+.tag{font-size:13px;white-space:nowrap}
+.t-mod{color:var(--orange)}.t-stg{color:var(--teal)}.t-new{color:var(--blue)}.t-ign{color:var(--mut)}.t-con{color:var(--coral);font-weight:600}
 .t-big{color:var(--coral)}
 .ed{margin-top:10px;display:none}
-.ed textarea{width:100%;min-height:130px;border-radius:4px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:15px/1.5 "IBM Plex Mono",monospace;padding:10px}
+.ed textarea{width:100%;min-height:130px;border-radius:4px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:15px/1.5 "IBM Plex Mono",monospace;padding:10px}
 .ed .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
 .newf{display:flex;gap:8px;margin-top:10px}
 .newf input{flex:1;min-height:44px;border-radius:4px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);padding:0 10px;font:16px "IBM Plex Mono",monospace}
@@ -136,7 +124,6 @@ h1 span{background:linear-gradient(transparent 55%,var(--hl) 55%,var(--hl) 92%,t
 .ms li{display:flex;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line)}
 .ms .ck{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:700;color:#fff;font-size:14px}
 .ms li.done .ck{background:var(--teal);border-color:var(--teal)}
-.ms li.done b{background:linear-gradient(transparent 55%,var(--hl) 55%,var(--hl) 92%,transparent 92%)}
 .ms small{display:block;color:var(--mut);font-size:14px}
 .ms code{font-size:13px}
 table{width:100%;border-collapse:collapse;font-size:15px}
@@ -165,6 +152,22 @@ td code{font-size:13px;white-space:nowrap}
 </div>
 </div>
 
+<style>
+.appx{max-width:1400px;margin:0 auto}
+.appx h2{font-family:Bitter,Georgia,serif;font-size:26px;margin:0 0 4px}
+.appx h3{font-size:16px;margin:22px 0 4px}
+.appx .note{color:var(--mut);font-size:15px;margin:0 0 6px;max-width:70ch}
+.appx td:first-child{width:34%}.appx td:last-child{width:110px;color:var(--mut);font-size:13px}
+@media(max-width:700px){.appx table,.appx tbody,.appx tr,.appx td{display:block;width:auto!important}.appx tr{padding:8px 0;border-bottom:1px solid var(--line)}.appx td{border:0;padding:2px 0}.appx thead{display:none}}
+</style>
+<div class="band" style="padding-top:0" id="appendix">
+<section class="card appx">
+  <h2>Appendix: useful git commands</h2>
+  <p class="note">The commands you will meet in real projects, grouped by what you want to do. Words in <span class="r careful">careful</span> or <span class="r danger">danger</span> mark the ones that can lose work. The last column says whether you can try it in this playground.</p>
+  <div id="appx"></div>
+</section>
+</div>
+
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -173,6 +176,7 @@ const BIG = {'data/corpus.csv':'2.1 GB'};
 const hex = () => Math.random().toString(16).slice(2, 9).padEnd(7, '0');
 
 function fresh(){
+  // cwd: folder you are in, relative to the repository root
   const t1 = {'README.md':'# ML for Language Technology\nIntro material for students.\n', 'notebook_1.ipynb':'classifier: count words per label\n'};
   const t2 = Object.assign({}, t1, {'tokenize.py':'def tokenize(text):\n    return text.lower().split()\n'});
   const c1 = {id:hex(), msg:'Initial commit', parents:[], tree:t1, by:'you', n:0};
@@ -180,7 +184,7 @@ function fresh(){
   return {commits:{[c1.id]:c1,[c2.id]:c2}, order:[c1.id,c2.id], branches:{main:c2.id}, head:'main',
     remote:{main:c2.id}, track:{main:c2.id},
     work:Object.assign({}, t2, {'.env':'API_KEY=sk-demo-1234567890 (fake key)\n', 'data/corpus.csv':'text,label\n"Your train leaves at 18:40",travel\n...(2.1 GB more)\n'}),
-    index:Object.assign({}, t2), stash:[], merge:null, flags:{}, mate:0, rejected:false};
+    index:Object.assign({}, t2), stash:[], merge:null, flags:{}, mate:0, rejected:false, cwd:'', prevCwd:'', dirs:[], config:{}};
 }
 let S = fresh(), past = [];
 const save = () => { past.push(JSON.stringify(S)); if (past.length > 80) past.shift(); };
@@ -210,10 +214,12 @@ function newCommit(msg, parents, t, by='you'){ const c = {id:hex(), msg, parents
 function setTracked(t){ const old = S.index; for (const f of Object.keys(old)) if (!(f in t)) delete S.work[f]; for (const f in t) S.work[f] = t[f]; S.index = Object.assign({}, t); }
 
 // ---------- terminal output ----------
-const out = $('#out');
-function p(text, cls='o'){ const d = document.createElement('div'); d.className = cls; d.textContent = text; out.appendChild(d); }
-function badge(level, msg){ const d = document.createElement('div'); d.className = 'risk ' + level; d.innerHTML = '<span class="badge b-' + level + '">' + (level === 'danger' ? 'DANGER' : 'CAREFUL') + '</span>' + esc(msg); out.appendChild(d); }
-function safe(){ const d = document.createElement('div'); d.innerHTML = '<span class="badge b-safe">SAFE</span><span class="o">This command only looks. It never changes anything.</span>'; out.appendChild(d); }
+const out = $('#out'), inline = $('#form');
+function put(d){ out.insertBefore(d, inline); }
+function p(text, cls='o'){ const d = document.createElement('div'); d.className = cls; d.textContent = text; put(d); }
+function clearOut(){ [...out.children].forEach(n => { if (n !== inline) n.remove(); }); }
+function badge(level, msg){ p((level === 'danger' ? 'DANGER: ' : 'warning: ') + msg, level === 'danger' ? 'danger' : 'warn'); }
+function safe(){ p('# safe: this command only looks, it never changes anything', 'note'); }
 function diffLines(a, b){
   const A = (a || '').split('\n'), B = (b || '').split('\n'); const n = A.length, m = B.length;
   const L = Array.from({length:n + 1}, () => new Array(m + 1).fill(0));
@@ -235,42 +241,132 @@ function showDiff(from, to){
 
 // ---------- commands ----------
 function tok(s){ const r = []; let m; const re = /"([^"]*)"|'([^']*)'|(\S+)/g; while ((m = re.exec(s))) r.push(m[1] ?? m[2] ?? m[3]); return r; }
+// ---------- shell: folders and paths ----------
+const HOME = '/home/student/ml-for-language-technology';
+function promptHTML(){ return '<span class="pu">student@laptop</span>:<span class="pp">~/ml-for-language-technology' + (S.cwd ? '/' + esc(S.cwd) : '') + '</span> <span class="pb">(' + esc(S.head) + (S.merge ? '|MERGING' : '') + ')</span>$ '; }
+function norm(path){ const parts = []; for (const x of path.split('/')){ if (!x || x === '.') continue; if (x === '..'){ if (!parts.length) return null; parts.pop(); } else parts.push(x); } return parts.join('/'); }
+function rp(arg){
+  if (arg === undefined || arg === '') return S.cwd || '';
+  if (arg === '~' || arg === '~/' || arg === '~/ml-for-language-technology' || arg === HOME) return '';
+  if (arg.startsWith('~/ml-for-language-technology/')) return norm(arg.slice(29));
+  if (arg.startsWith(HOME + '/')) return norm(arg.slice(HOME.length + 1));
+  if (arg.startsWith('/') || arg.startsWith('~')) return null;
+  return norm((S.cwd ? S.cwd + '/' : '') + arg);
+}
+function allDirs(){ const d = new Set(S.dirs || []); for (const f of Object.keys(S.work)){ const q = f.split('/'); for (let i = 1; i < q.length; i++) d.add(q.slice(0, i).join('/')); } return d; }
+const isDir = x => x === '' || allDirs().has(x);
+function entries(dir){ const pre = dir ? dir + '/' : '', r = new Set();
+  for (const f of Object.keys(S.work)) if (f.startsWith(pre)){ const rest = f.slice(pre.length); r.add(rest.includes('/') ? rest.split('/')[0] + '/' : rest); }
+  for (const d of allDirs()) if (d && d.startsWith(pre) && d !== dir){ const rest = d.slice(pre.length); if (!rest.includes('/')) r.add(rest + '/'); }
+  return [...r].sort(); }
+const under = dir => Object.keys(S.work).concat(Object.keys(S.index)).filter((f, i, A) => A.indexOf(f) === i && (!dir || f.startsWith(dir + '/')));
+const base = f => f.split('/').pop();
+function splitChain(line){ const r = []; let cur = '', q = null; for (let i = 0; i < line.length; i++){ const ch = line[i]; if (q){ if (ch === q) q = null; cur += ch; } else if (ch === '"' || ch === "'"){ q = ch; cur += ch; } else if (line.startsWith('&&', i)){ r.push(cur); cur = ''; i++; } else cur += ch; } r.push(cur); return r.map(x => x.trim()).filter(Boolean); }
 function run(line){
-  line = line.trim(); if (!line) return;
-  const d = document.createElement('div'); d.className = 'cmd'; d.innerHTML = '<b>(' + esc(S.head) + ') $</b> ' + esc(line); out.appendChild(d);
-  const a = tok(line);
+  const raw = line; line = line.trim();
+  const d = document.createElement('div'); d.className = 'cmd'; d.innerHTML = promptHTML() + esc(raw); put(d);
+  if (!line) { out.scrollTop = out.scrollHeight; return; }
   const before = JSON.stringify(S);
-  try { exec(a, line); } catch (e) { p('Something went wrong: ' + e.message, 'del'); }
+  for (const part of splitChain(line)){
+    const n = out.querySelectorAll('.del,.danger').length;
+    try { exec(tok(part), part); } catch (e) { p('Something went wrong: ' + e.message, 'del'); }
+    if (out.querySelectorAll('.del,.danger').length > n) break;
+  }
   if (JSON.stringify(S) !== before){ past.push(before); if (past.length > 80) past.shift(); }
   render(); out.scrollTop = out.scrollHeight;
 }
+const SHELL = ['git', 'ls', 'cd', 'pwd', 'cat', 'touch', 'mkdir', 'rm', 'mv', 'cp', 'echo', 'nano', 'code', 'history', 'clear', 'whoami', 'help'];
+const GITS = ['add', 'branch', 'checkout', 'clone', 'commit', 'config', 'diff', 'fetch', 'init', 'log', 'merge', 'mv', 'pull', 'push', 'remote', 'reset', 'restore', 'revert', 'rm', 'show', 'stash', 'status', 'switch'];
+function lev(a, b){ const d = Array.from({length:a.length + 1}, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1)); return d[a.length][b.length]; }
+function closest(w, list){ let best = null, bd = 3; for (const c of list){ const x = lev(w, c); if (x < bd){ bd = x; best = c; } } return best; }
 function exec(a, line){
   const [c0, c1] = a;
   if (c0 === 'help') return help();
-  if (c0 === 'clear'){ out.innerHTML = ''; return; }
-  if (c0 === 'ls'){ p(Object.keys(S.work).sort().map(f => f + (BIG[f] ? '  (' + BIG[f] + ')' : '')).join('\n') || '(empty)'); return; }
-  if (c0 === 'cat'){ const f = a[1]; if (!(f in S.work)) return p('cat: ' + f + ': No such file', 'del'); return p(S.work[f]); }
+  if (c0 === 'clear'){ clearOut(); return; }
+  if (c0 === 'whoami') return p('student');
+  if (c0 === 'pwd') return p(HOME + (S.cwd ? '/' + S.cwd : ''));
+  if (c0 === 'history') return hist.forEach((h, i) => p(String(i + 1).padStart(4) + '  ' + h));
+  if (c0 === 'exit') return p('There is nowhere to exit to here. Close the tab when you are done.', 'note');
+  if (c0 === 'cd'){
+    const t = a[1] === '-' ? (S.prevCwd || '') : rp(a[1] === undefined ? '~' : a[1]);
+    if (t === null) return p('cd: this playground stays inside the repository', 'del');
+    if (!isDir(t)) return p('cd: ' + a[1] + ': ' + (t in S.work ? 'Not a directory' : 'No such file or directory'), 'del');
+    S.prevCwd = S.cwd || ''; S.cwd = t; return;
+  }
+  if (c0 === 'ls'){
+    const flags = a.slice(1).filter(x => x.startsWith('-')).join(''), all = flags.includes('a'), long = flags.includes('l');
+    const target = rp(a.slice(1).find(x => !x.startsWith('-')));
+    if (target === null) return p('ls: this playground stays inside the repository', 'del');
+    if (target in S.work) return p(base(target));
+    if (!isDir(target)) return p('ls: cannot access ' + a[a.length - 1] + ': No such file or directory', 'del');
+    let list = entries(target); if (!target && all) list = ['.git/', ...list]; if (!all) list = list.filter(x => !x.startsWith('.'));
+    if (!list.length) return;
+    const d = document.createElement('div'); d.className = 'o';
+    d.innerHTML = list.map(x => { const f = (target ? target + '/' : '') + x; const big = BIG[f] ? ' (' + BIG[f] + ')' : ''; return x.endsWith('/') ? '<span class="dir">' + esc(x) + '</span>' : esc(x) + (long ? big : ''); }).join(long ? '\n' : '  ');
+    return put(d);
+  }
+  if (c0 === 'cat' || c0 === 'head'){ const f = rp(a[1]); if (!a[1]) return p(c0 + ': missing file name', 'del'); if (f !== null && isDir(f)) return p(c0 + ': ' + a[1] + ': Is a directory', 'del'); if (!(f in S.work)) return p(c0 + ': ' + a[1] + ': No such file or directory', 'del'); return p(S.work[f].replace(/\n$/, '')); }
+  if (c0 === 'touch'){ for (const x of a.slice(1)){ const f = rp(x); if (f === null || isDir(f)) continue; if (!(f in S.work)) S.work[f] = ''; } return; }
+  if (c0 === 'mkdir'){ for (const x of a.slice(1).filter(x => !x.startsWith('-'))){ const d = rp(x); if (d === null) continue; if (isDir(d) || d in S.work) { p("mkdir: cannot create directory '" + x + "': File exists", 'del'); continue; } S.dirs = [...(S.dirs || []), d]; } return; }
+  if (c0 === 'rm'){
+    const rec = a.slice(1).some(x => /^-[a-z]*r/i.test(x));
+    for (const x of a.slice(1).filter(x => !x.startsWith('-'))){
+      if (x === '.git' || x.startsWith('.git/')) { badge('danger', 'rm -rf .git deletes the whole history of the project. This playground will not let you, and in real life you almost never want it.'); continue; }
+      const f = rp(x); if (f === null) continue;
+      if (f in S.work){ delete S.work[f]; continue; }
+      if (isDir(f) && f){ if (!rec) { p('rm: cannot remove ' + x + ': Is a directory (use rm -r)', 'del'); continue; } for (const g of Object.keys(S.work)) if (g.startsWith(f + '/')) delete S.work[g]; S.dirs = (S.dirs || []).filter(d => d !== f && !d.startsWith(f + '/')); continue; }
+      p('rm: cannot remove ' + x + ': No such file or directory', 'del');
+    }
+    return;
+  }
+  if (c0 === 'mv' || c0 === 'cp'){
+    const [x, y] = a.slice(1).filter(v => !v.startsWith('-')); if (!x || !y) return p('usage: ' + c0 + ' SOURCE DEST', 'hint');
+    const f = rp(x); let t = rp(y); if (f === null || t === null) return p(c0 + ': stay inside the repository', 'del');
+    if (!(f in S.work)) return p(c0 + ': ' + x + ': No such file', 'del');
+    if (isDir(t)) t = (t ? t + '/' : '') + base(f);
+    S.work[t] = S.work[f]; if (c0 === 'mv') delete S.work[f]; return;
+  }
+  if (c0 === 'nano' || c0 === 'code' || c0 === 'vim' || c0 === 'vi' || c0 === 'open'){
+    const f = rp(a[1]); if (!a[1] || f === null || isDir(f)) return p('usage: ' + c0 + ' FILE', 'hint');
+    if (!(f in S.work)) S.work[f] = '';
+    openEditor(f); p('(opened ' + f + ' in the editor on the right. Save it there.)', 'note'); return;
+  }
   if (c0 === 'echo'){
     const m = line.match(/^echo\s+(?:"([^"]*)"|'([^']*)'|(.+?))\s*(>>?)\s*(\S+)\s*$/);
-    if (!m) return p('Usage: echo "text" > file   (or >> to add a line)', 'hint');
-    const txt = (m[1] ?? m[2] ?? m[3]) + '\n', f = m[5];
+    if (!m){ const t = line.replace(/^echo\s*/, '').replace(/^["']|["']$/g, ''); return p(t); }
+    const txt = (m[1] ?? m[2] ?? m[3]) + '\n', f = rp(m[5]); if (f === null || isDir(f)) return p('echo: cannot write to ' + m[5], 'del');
     S.work[f] = m[4] === '>>' ? (S.work[f] || '') + txt : txt; return;
   }
-  if (c0 === 'rm'){ if (!(a[1] in S.work)) return p('rm: ' + a[1] + ': No such file', 'del'); delete S.work[a[1]]; return; }
-  if (c0 !== 'git') return p(c0 + ': command not found. Type help to see what works here.', 'del');
-  const args = a.slice(2);
-  const G = {status, add, commit, log, diff, restore, branch, switch:sw, checkout, merge, stash, revert, reset, push, pull, fetch:pull};
-  if (!G[c1]) return p("git: '" + (c1 || '') + "' is not available in this playground. Type help.", 'del');
+  if (c0 !== 'git'){ const near = closest(c0 || '', SHELL); return p(c0 + ': command not found' + (near ? '. Did you mean ' + near + '?' : '') + ' (type help)', 'del'); }
+  if (!c1 || c1 === 'help' || c1 === '--help') return help();
+  if (c1 === '--version') return p('git version 2.47 (playground)');
+  let args = a.slice(2);
+  if (['add', 'restore', 'rm', 'mv', 'diff'].includes(c1) && S.cwd)
+    args = args.flatMap(x => x.startsWith('-') ? [x] : x === '.' ? under(S.cwd) : [rp(x) ?? x]);
+  const G = {status, add, commit, log, diff, restore, branch, switch:sw, checkout, merge, stash, revert, reset, push, pull, fetch:pull, show, remote, config, init:gitInit, clone:gitClone, rm:gitRm, mv:gitMv};
+  if (!G[c1]){ const near = closest(c1, GITS); return p("git: '" + c1 + "' is not a git command" + (near ? '. The most similar command is ' + near : '') + '. (Some real commands are not simulated here: see the appendix.)', 'del'); }
   G[c1](args);
 }
+function show(args){ safe(); const id = resolve(args.find(x => !x.startsWith('-')) || 'HEAD'); if (!id) return p('fatal: unknown revision', 'del'); const c = C(id);
+  p('commit ' + id, 'hint'); p('Author: ' + (c.by === 'you' ? 'You' : 'Teammate')); p('    ' + c.msg + '\n'); showDiff(c.parents[0] ? tree(c.parents[0]) : {}, c.tree); }
+function remote(args){ safe(); if (args.includes('-v')){ p('origin\tgit@github.com:you/ml-for-language-technology.git (fetch)'); p('origin\tgit@github.com:you/ml-for-language-technology.git (push)'); } else p('origin'); }
+function config(args){ S.config = S.config || {}; const v = args.filter(x => !x.startsWith('--')); if (!v.length) return p('usage: git config [--global] user.name "Your Name"', 'hint'); if (v.length === 1) return v[0] in S.config ? p(S.config[v[0]]) : undefined; S.config[v[0]] = v[1]; }
+function gitInit(){ p('Reinitialized existing Git repository in ' + HOME + '/.git/', 'o'); p('(This folder is already a repository, so there is nothing to do.)', 'note'); }
+function gitClone(){ p("fatal: destination path 'ml-for-language-technology' already exists and is not an empty directory.", 'del'); p('(You are already inside the cloned course repository.)', 'note'); }
+function gitRm(args){ const cached = args.includes('--cached'); for (const f of args.filter(x => !x.startsWith('-'))){ if (!(f in S.index)) { p("fatal: pathspec '" + f + "' did not match any files", 'del'); continue; } delete S.index[f]; if (!cached) delete S.work[f]; p("rm '" + f + "'"); if (cached) p('(Removed from git, but the file stays in your folder. Add it to .gitignore so it is not added again.)', 'note'); } }
+function gitMv(args){ const [f, t] = args.filter(x => !x.startsWith('-')); if (!(f in S.index)) return p('fatal: not under version control, source=' + f, 'del'); S.work[t] = S.work[f]; delete S.work[f]; S.index[t] = S.index[f]; delete S.index[f]; }
 function help(){
-  p('Files:  ls · cat FILE · echo "text" > FILE · echo "text" >> FILE · rm FILE · clear', 'info');
+  p('Shell:  ls [-a] · cd DIR · pwd · cat FILE · touch FILE · mkdir DIR · rm [-r] PATH · mv A B · cp A B', 'info');
+  p('        echo "text" > FILE · echo "text" >> FILE · nano FILE · history · clear   (Tab completes, ↑ ↓ history, Ctrl+C, Ctrl+L)', 'info');
   p('Look:   git status · git log [--oneline] · git diff [--staged]', 'ok');
   p('Save:   git add FILE|. · git commit -m "message" · git restore --staged FILE', 'ok');
   p('Branch: git branch [NAME] · git branch -d NAME · git switch [-c] NAME · git merge NAME · git merge --abort', 'ok');
   p('Shelf:  git stash · git stash pop · git stash list', 'ok');
   p('Undo:   git revert COMMIT · git restore FILE (careful) · git reset --hard COMMIT|HEAD~1 (danger)', 'hint');
-  p('GitHub: git push · git pull · git push --force (danger) · the "Teammate pushes" button', 'info');
+  p('GitHub: git push · git pull · git remote -v · git push --force (danger) · the "Teammate pushes" button', 'info');
+  p('More:   git show [COMMIT] · git rm [--cached] FILE · git mv A B · git config user.name "Name" · cmd1 && cmd2', 'ok');
+  p('The appendix below the playground lists the useful git commands, including ones this playground does not simulate.', 'note');
 }
 function status(){
   S.flags.status = true; safe();
@@ -299,7 +395,7 @@ function add(args){
   for (const x of args){
     if (x === '.' || x === '-A'){ files.push(...Object.keys(S.work).filter(f => !isIgnored(f)), ...Object.keys(S.index).filter(f => !(f in S.work))); }
     else if (x in S.work || x in S.index){ if (isIgnored(x) && !(x in S.index)) { p('The following path is ignored by your .gitignore: ' + x, 'hint'); continue; } files.push(x); }
-    else p("pathspec '" + x + "' did not match any files", 'del');
+    else p("fatal: pathspec '" + x + "' did not match any files", 'del');
   }
   for (const f of new Set(files)){
     if (f in S.work) S.index[f] = S.work[f]; else delete S.index[f];
@@ -488,7 +584,7 @@ function mate(){
   t['README.md'] = (t['README.md'] || '') + 'Teammate note #' + S.mate + ': dataset needs cleaning.\n';
   const c = newCommit('Add dataset note #' + S.mate, [r], t, 'teammate');
   S.remote.main = c.id;
-  const d = document.createElement('div'); d.className = 'info'; d.textContent = '☁ Your teammate pushed "' + c.msg + '" to GitHub (main). Your copy does not have it yet.'; out.appendChild(d);
+  p('(A teammate just pushed "' + c.msg + '" to GitHub main. Your copy does not have it yet.)', 'info');
   render(); out.scrollTop = out.scrollHeight;
 }
 
@@ -523,7 +619,7 @@ function drawGraph(){
     (labs[id] || []).forEach(l => { const w = l.t.length * 7.2 + 16; let ly = y - 28;
       while (placed.some(q => q.y === ly && q.x1 < x + w / 2 + 4 && q.x2 > x - w / 2 - 4)) ly -= 24;
       placed.push({y:ly, x1:x - w / 2, x2:x + w / 2});
-      h += '<rect x="' + (x - w / 2) + '" y="' + (ly - 15) + '" width="' + w + '" height="21" rx="3" fill="' + l.c + '" opacity=".12"/><rect x="' + (x - w / 2) + '" y="' + (ly - 15) + '" width="' + w + '" height="21" rx="3" fill="none" stroke="' + l.c + '" stroke-width="1.5"/><text x="' + x + '" y="' + (ly) + '" text-anchor="middle" font-size="12" font-weight="600" font-family="Fira Sans,sans-serif" fill="' + l.c + '">' + esc(l.t) + '</text>'; });
+      h += '<text x="' + x + '" y="' + (ly) + '" text-anchor="middle" font-size="12" font-weight="600" font-family="Fira Sans,sans-serif" fill="' + l.c + '">' + esc(l.t) + '</text>'; });
   }
   svg.innerHTML = h;
   const gw = svg.parentElement; gw.scrollLeft = gw.scrollWidth;
@@ -570,33 +666,56 @@ const CHEAT = [
   ['git push --force', 'Overwrites the history on GitHub', 'danger'],
 ];
 $('#cheat').innerHTML = CHEAT.map(r => '<tr><td><code>' + esc(r[0]) + '</code></td><td>' + esc(r[1]) + '</td><td><span class="r ' + r[2] + '">' + r[2] + '</span></td></tr>').join('');
-const CHIPS = ['git status', 'git add .', 'git commit -m "msg"', 'git log --oneline', 'git diff', 'git switch -c experiment', 'git pull', 'git push', 'help'];
-$('#chips').innerHTML = CHIPS.map(c => '<button class="chip" type="button">' + esc(c) + '</button>').join('');
-function render(){ $('#prompt').textContent = '(' + S.head + (S.merge ? '|MERGING' : '') + ') $'; drawGraph(); drawFiles(); drawMissions(); try { localStorage.setItem('gitpg', JSON.stringify(S)); } catch (e) {} }
+const APPX = [["Set up once on a new computer", "", [["git --version", "Checks that git is installed", "safe", "yes"], ["git config --global user.name \"Your Name\"", "Sets the name written on your commits", "safe", "yes"], ["git config --global user.email \"you@example.com\"", "Sets the email written on your commits (use the one on your GitHub account)", "safe", "yes"], ["git config --global init.defaultBranch main", "Makes new repositories start on a branch called main", "safe", ""]]], ["Get a project", "", [["git clone URL", "Downloads a repository from GitHub, with its whole history", "safe", ""], ["git init", "Turns the current folder into a new, empty repository", "safe", ""], ["git remote -v", "Shows which GitHub repository this folder is connected to", "safe", "yes"], ["git remote add origin URL", "Connects a local repository to one on GitHub", "safe", ""]]], ["Look around (these never change anything)", "", [["git status", "What changed, what is staged, which branch you are on", "safe", "yes"], ["git log --oneline", "The history, one commit per line", "safe", "yes"], ["git log --oneline --graph --all", "The history of every branch, drawn as a tree", "safe", ""], ["git diff", "Changed lines you have not staged yet", "safe", "yes"], ["git diff --staged", "Changed lines that will go into the next commit", "safe", "yes"], ["git show COMMIT", "What one commit changed", "safe", "yes"], ["git blame FILE", "Who last changed each line of a file, and in which commit", "safe", ""], ["git branch -a", "Every branch, including the ones on GitHub", "safe", ""]]], ["Save your work", "", [["git add FILE", "Stages a file for the next commit", "safe", "yes"], ["git add .", "Stages every change in this folder and below", "safe", "yes"], ["git add -p", "Goes through your changes piece by piece and asks which to stage", "safe", ""], ["git commit -m \"message\"", "Saves the staged changes as a commit", "safe", "yes"], ["git commit --amend", "Changes the last commit. Fine before pushing; rewrites history after", "careful", ""], ["git rm FILE", "Deletes a file and stages the deletion", "safe", "yes"], ["git rm --cached FILE", "Stops tracking a file but keeps it on your disk (for a file you committed by mistake)", "safe", "yes"], ["git mv OLD NEW", "Renames or moves a tracked file", "safe", "yes"]]], ["Branches", "", [["git branch", "Lists your branches; * marks the one you are on", "safe", "yes"], ["git switch NAME", "Moves to another branch", "safe", "yes"], ["git switch -c NAME", "Creates a branch and moves to it", "safe", "yes"], ["git merge NAME", "Brings the commits of another branch into this one", "safe", "yes"], ["git merge --abort", "Cancels a merge that ran into conflicts", "safe", "yes"], ["git branch -d NAME", "Deletes a branch that is already merged", "safe", "yes"], ["git branch -D NAME", "Deletes a branch even if its work was never merged", "careful", "yes"], ["git rebase main", "Replays your branch on top of main. Rewrites history: avoid on shared branches", "careful", ""], ["git cherry-pick COMMIT", "Copies one commit from another branch onto this one", "safe", ""]]], ["Work with GitHub", "", [["git fetch", "Downloads new commits from GitHub without changing your files", "safe", "yes"], ["git pull", "Downloads new commits and merges them into your branch", "safe", "yes"], ["git push", "Uploads your commits to GitHub", "safe", "yes"], ["git push -u origin NAME", "Pushes a new branch for the first time and remembers where it goes", "safe", ""], ["git push --force-with-lease", "Overwrites GitHub, but refuses if someone else pushed in the meantime", "careful", ""], ["git push --force", "Overwrites the history on GitHub, including other people's work", "danger", "yes"]]], ["Put work aside", "", [["git stash", "Parks your uncommitted changes and gives you a clean folder", "safe", "yes"], ["git stash list", "Shows what is parked", "safe", "yes"], ["git stash pop", "Brings the last parked changes back", "safe", "yes"], ["git stash drop", "Throws away the last parked changes", "careful", ""]]], ["Undo things", "Start from the top of this list: the higher the command, the less it can destroy.", [["git restore --staged FILE", "Unstages a file. Your edits stay in the file", "safe", "yes"], ["git revert COMMIT", "Undoes a commit by adding a new commit. Safe even after pushing", "safe", "yes"], ["git reflog", "Lists everywhere HEAD has been. The way to find \"lost\" commits after a reset", "safe", ""], ["git restore FILE", "Throws away uncommitted edits in a file. Git cannot bring them back", "careful", "yes"], ["git reset --soft HEAD~1", "Undoes the last commit but keeps its changes staged", "careful", ""], ["git reset --hard COMMIT", "Moves the branch back and deletes every later change and commit", "danger", "yes"], ["git clean -fd", "Deletes every untracked file and folder. Run git clean -n first to see what would go", "danger", ""]]], ["Ignore files", "", [["echo \"data/\" >> .gitignore", "Tells git to ignore a folder (here: data/). One pattern per line", "safe", "yes"], ["git check-ignore -v FILE", "Says which .gitignore line is ignoring a file", "safe", ""]]], ["Get help", "", [["git COMMAND -h", "Short summary of a command's options", "safe", ""], ["git help COMMAND", "The full manual page for a command", "safe", ""]]]];
+$('#appx').innerHTML = APPX.map(g => '<h3>' + esc(g[0]) + '</h3>' + (g[1] ? '<p class="note">' + esc(g[1]) + '</p>' : '') + '<table><thead><tr><th>Command</th><th>What it does</th><th>Here</th></tr></thead><tbody>' + g[2].map(r => '<tr><td><code>' + esc(r[0]) + '</code></td><td>' + esc(r[1]) + (r[2] !== 'safe' ? ' <span class="r ' + r[2] + '">' + r[2] + '</span>' : '') + '</td><td>' + (r[3] ? 'try it' : '') + '</td></tr>').join('') + '</tbody></table>').join('');
+const CHIPS = ['ls -a', 'git status', 'git add .', 'git commit -m "msg"', 'git log --oneline', 'git diff', 'git switch -c experiment', 'git pull', 'git push', 'help'];
+$('#chips').innerHTML = '<span>examples:</span>' + CHIPS.map(c => '<button class="chip" type="button">' + esc(c) + '</button>').join('');
+function render(){ $('#prompt').innerHTML = promptHTML(); drawGraph(); drawFiles(); drawMissions(); try { localStorage.setItem('gitpg', JSON.stringify(S)); } catch (e) {} }
 
 // ---------- events ----------
 let editing = null;
+function openEditor(f){ editing = f; $('#edname').textContent = f; $('#edtext').value = S.work[f]; $('#ed').style.display = 'block'; }
 const cmd = $('#cmd'); let hist = [], hi = 0;
-$('#form').addEventListener('submit', e => { e.preventDefault(); const v = cmd.value; if (v.trim()){ hist.push(v); hi = hist.length; } cmd.value = ''; run(v); });
-cmd.addEventListener('keydown', e => { if (e.key === 'ArrowUp' && hi > 0){ hi--; cmd.value = hist[hi]; e.preventDefault(); } if (e.key === 'ArrowDown'){ hi = Math.min(hist.length, hi + 1); cmd.value = hist[hi] || ''; e.preventDefault(); } });
-$('#chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; const t = b.textContent; if (t.includes('"msg"')){ cmd.value = 'git commit -m ""'; cmd.focus(); cmd.setSelectionRange(cmd.value.length - 1, cmd.value.length - 1); } else run(t); });
+$('#form').addEventListener('submit', e => { e.preventDefault(); const v = cmd.value; if (v.trim()){ hist.push(v); hi = hist.length; } cmd.value = ''; run(v); cmd.focus(); });
+function complete(){
+  const v = cmd.value, pos = cmd.selectionStart; if (pos !== v.length) return;
+  const toks = v.split(/\s+/), last = toks[toks.length - 1]; let opts = [];
+  if (toks.length === 1) opts = SHELL.filter(c => c.startsWith(last)).map(c => c + ' ');
+  else if (toks[0] === 'git' && toks.length === 2) opts = GITS.filter(g => g.startsWith(last)).map(g => g + ' ');
+  else if (toks[0] === 'git' && ['switch', 'merge', 'checkout'].includes(toks[1])) opts = Object.keys(S.branches).filter(b => b.startsWith(last)).map(b => b + ' ');
+  else { const i = last.lastIndexOf('/'), dirPart = i >= 0 ? last.slice(0, i + 1) : '', stem = last.slice(i + 1); const dir = rp(dirPart || '.');
+    if (dir !== null && isDir(dir)) opts = ['.git/', ...entries(dir)].filter(x => x !== '.git/' && x.startsWith(stem)).filter(x => stem.startsWith('.') || !x.startsWith('.') || x === '.gitignore' || x === '.env').map(x => dirPart + x + (x.endsWith('/') ? '' : ' ')); }
+  if (!opts.length) return;
+  let common = opts[0]; for (const o of opts) while (!o.startsWith(common)) common = common.slice(0, -1);
+  if (opts.length === 1 || common.length > last.length) cmd.value = v.slice(0, v.length - last.length) + (opts.length === 1 ? opts[0] : common);
+  else { const d = document.createElement('div'); d.className = 'cmd'; d.innerHTML = promptHTML() + esc(v); put(d); p(opts.map(o => o.trim()).join('  ')); out.scrollTop = out.scrollHeight; }
+}
+cmd.addEventListener('keydown', e => {
+  if (e.key === 'ArrowUp' && hi > 0){ hi--; cmd.value = hist[hi]; e.preventDefault(); }
+  else if (e.key === 'ArrowDown'){ hi = Math.min(hist.length, hi + 1); cmd.value = hist[hi] || ''; e.preventDefault(); }
+  else if (e.key === 'Tab'){ e.preventDefault(); complete(); }
+  else if (e.ctrlKey && (e.key === 'c' || e.key === 'C') && !window.getSelection().toString()){ e.preventDefault(); const d = document.createElement('div'); d.className = 'cmd'; d.innerHTML = promptHTML() + esc(cmd.value) + '^C'; put(d); cmd.value = ''; hi = hist.length; out.scrollTop = out.scrollHeight; }
+  else if (e.ctrlKey && (e.key === 'l' || e.key === 'L')){ e.preventDefault(); clearOut(); }
+});
+out.addEventListener('mouseup', () => { if (!window.getSelection().toString()) cmd.focus({preventScroll:true}); });
+$('#chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; const t = b.textContent; if (t.includes('"msg"')){ cmd.value = 'git commit -m ""'; cmd.focus(); cmd.setSelectionRange(cmd.value.length - 1, cmd.value.length - 1); } else { hist.push(t); hi = hist.length; run(t); } });
 $('#files').addEventListener('click', e => { const b = e.target.closest('.file'); if (!b) return; editing = b.dataset.f; $('#edname').textContent = editing; $('#edtext').value = S.work[editing]; $('#ed').style.display = 'block'; $('#edtext').focus(); });
 $('#edsave').addEventListener('click', () => { if (editing == null) return; save(); S.work[editing] = $('#edtext').value.replace(/\n?$/, '\n'); p('(saved ' + editing + ' in your editor)', 'info'); render(); });
 $('#edclose').addEventListener('click', () => { editing = null; $('#ed').style.display = 'none'; });
 $('#eddel').addEventListener('click', () => { if (editing == null) return; save(); delete S.work[editing]; p('(deleted ' + editing + ' from the folder)', 'info'); editing = null; $('#ed').style.display = 'none'; render(); });
 $('#newf').addEventListener('submit', e => { e.preventDefault(); const n = $('#newname').value.trim(); if (!n || n in S.work) return; save(); S.work[n] = ''; $('#newname').value = ''; render(); editing = n; $('#edname').textContent = n; $('#edtext').value = ''; $('#ed').style.display = 'block'; $('#edtext').focus(); });
 $('#mate').addEventListener('click', mate);
-$('#rewind').addEventListener('click', () => { if (!past.length) return p('Nothing to rewind.', 'hint'); S = JSON.parse(past.pop()); p('↺ Rewound one step (playground only: real git has no rewind button).', 'hint'); render(); out.scrollTop = out.scrollHeight; });
+$('#rewind').addEventListener('click', () => { if (!past.length) return p('Nothing to rewind.', 'hint'); S = JSON.parse(past.pop()); p('(Rewound one step. Real git has no rewind button.)', 'note'); render(); out.scrollTop = out.scrollHeight; });
 let armed = false;
-$('#restart').addEventListener('click', e => { if (!armed){ armed = true; e.target.textContent = 'Click again to start over'; setTimeout(() => { armed = false; e.target.textContent = 'Start over'; }, 3000); return; } armed = false; e.target.textContent = 'Start over'; S = fresh(); past = []; out.innerHTML = ''; intro(); render(); });
+$('#restart').addEventListener('click', e => { if (!armed){ armed = true; e.target.textContent = 'Click again to start over'; setTimeout(() => { armed = false; e.target.textContent = 'Start over'; }, 3000); return; } armed = false; e.target.textContent = 'Start over'; S = fresh(); past = []; clearOut(); intro(); render(); });
 new ResizeObserver(() => drawGraph()).observe($('.gwrap'));
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', render);
 new MutationObserver(render).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
 
 function intro(){
-  p('Welcome! This is a copy of the course repo with a simulated GitHub.', 'ok');
-  p('Two tempting files are sitting in your folder: .env (a secret key) and data/corpus.csv (2.1 GB). Do not commit them!', 'hint');
-  p('Start with: git status    (type help for every command)', 'o');
+  p('Last login: today on ttys000', 'note');
+  p('You are inside a copy of the course repository, with a pretend GitHub behind it. Nothing you type here can harm your computer.', 'o');
+  p('Two tempting files are sitting in this folder: .env (a secret key) and data/corpus.csv (2.1 GB). Try ls -a, then git status.', 'hint');
 }
 try { const s = localStorage.getItem('gitpg'); if (s){ const o = JSON.parse(s); if (o && o.commits && o.order) S = Object.assign(fresh(), o); } } catch (e) {}
 intro(); render();
