@@ -117,4 +117,4 @@ Start from the top of this list: the higher the command, the less it can destroy
 2. Commit small and often. Work that is committed can almost always be recovered; uncommitted work often cannot.
 3. Undo with `git revert`, not `git reset --hard`, once something is pushed. Never `git push --force` to `main`.
 
-The videos that go with this page: [Episode 0, Git and GitHub](../scripts/00_getting_started/episode_0_git_and_github.md) and [Episode 0.5, Everyday git commands](../scripts/00_getting_started/episode_0_5_everyday_git_commands.md).
+The videos that go with this page: [Episode 0, Git and GitHub](../videos/00_getting_started/episode_0_git_and_github.md) and [Episode 0.5, Everyday git commands](../videos/00_getting_started/episode_0_5_everyday_git_commands.md).

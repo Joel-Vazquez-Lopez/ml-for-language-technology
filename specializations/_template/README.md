@@ -8,9 +8,9 @@ One or two sentences: what this track teaches, and who it is for.
 
 ## Episodes
 
-| # | Episode | Notebook | Script |
+| # | Episode | Notebook | Topics |
 | --- | --- | --- | --- |
-| 1 | The first idea | [notebook](notebooks/notebook_1_example.ipynb) | – |
+| 1 | The first idea | [notebook](notebooks/notebook_1_example.ipynb) | [topics](videos/episode_1_example.md) |
 
 ## How this track works
 

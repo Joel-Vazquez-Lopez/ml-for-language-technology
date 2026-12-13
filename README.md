@@ -21,21 +21,21 @@ The goal is not to replace a full ML course. It is to make the first contact wit
 
 ## The student bridge (Layer 1)
 
-| # | Video | Notebook | Script |
+| # | Video | Notebook | Topics |
 | --- | --- | --- | --- |
-| 0 | Git and GitHub, explained visually | – | [script](scripts/00_getting_started/episode_0_git_and_github.md) |
-| 0.5 | Everyday git commands (and the ones that can hurt) | [git playground](https://joel-vazquez-lopez.github.io/ml-for-language-technology/playgrounds/git/) | [script](scripts/00_getting_started/episode_0_5_everyday_git_commands.md) |
-| 0.9 | Jupyter notebooks: run your first cell | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/notebooks/00_getting_started/notebook_0_your_first_notebook.ipynb) | [script](scripts/00_getting_started/episode_0_9_jupyter_notebooks.md) |
-| 1 | What is machine learning? | – | [script](scripts/01_what_is_machine_learning/video_1_what_is_machine_learning.md) |
-| 2.1 | Classification: which category? | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/notebooks/02_ml_tasks/01_classification/notebook_1_classification.ipynb) | [script](scripts/02_ml_tasks/video_2_1_classification.md) |
-| 2.2 | Regression: what number? | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/notebooks/02_ml_tasks/02_regression/notebook_2_regression.ipynb) | [script](scripts/02_ml_tasks/video_2_2_regression.md) |
-| 2.3 | Similarity and clustering: which are alike? | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/notebooks/02_ml_tasks/03_similarity_or_clustering/notebook_3_similarity_and_clustering.ipynb) | [script](scripts/02_ml_tasks/video_2_3_similarity_and_clustering.md) |
-| 2.4 | Decision trees: which questions to ask? | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/notebooks/02_ml_tasks/04_decision_trees/notebook_4_decision_trees.ipynb) | [script](scripts/02_ml_tasks/video_2_4_decision_trees.md) |
-| 2.5 | Generation: what comes next? | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/notebooks/02_ml_tasks/05_generation_or_sequence_prediction/notebook_5_generation_sequence_prediction.ipynb) | [script](scripts/02_ml_tasks/video_2_5_generation.md) |
-| 2.6 | Putting the pieces together | – | [script](scripts/02_ml_tasks/video_2_6_putting_the_pieces_together.md) |
-| 3.1 | First ML pipeline, part 1: the problem and the data | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/notebooks/03_full_pipeline/from_data_to_decisions_first_ml_pipeline.ipynb) | [script](scripts/03_full_pipeline/video_3_1_problem_and_data.md) |
-| 3.2 | Part 2: numbers, baseline, model | same notebook | [script](scripts/03_full_pipeline/video_3_2_numbers_baseline_model.md) |
-| 3.3 | Part 3: is the model good? | same notebook | [script](scripts/03_full_pipeline/video_3_3_is_the_model_good.md) |
+| 0 | Git and GitHub, explained visually | – | [topics](videos/00_getting_started/episode_0_git_and_github.md) |
+| 0.5 | Everyday git commands (and the ones that can hurt) | [git playground](https://joel-vazquez-lopez.github.io/ml-for-language-technology/playgrounds/git/) | [topics](videos/00_getting_started/episode_0_5_everyday_git_commands.md) |
+| 0.9 | Jupyter notebooks: run your first cell | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/notebooks/00_getting_started/notebook_0_your_first_notebook.ipynb) | [topics](videos/00_getting_started/episode_0_9_jupyter_notebooks.md) |
+| 1 | What is machine learning? | – | [topics](videos/01_what_is_machine_learning/video_1_what_is_machine_learning.md) |
+| 2.1 | Classification: which category? | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/notebooks/02_ml_tasks/01_classification/notebook_1_classification.ipynb) | [topics](videos/02_ml_tasks/video_2_1_classification.md) |
+| 2.2 | Regression: what number? | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/notebooks/02_ml_tasks/02_regression/notebook_2_regression.ipynb) | [topics](videos/02_ml_tasks/video_2_2_regression.md) |
+| 2.3 | Similarity and clustering: which are alike? | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/notebooks/02_ml_tasks/03_similarity_or_clustering/notebook_3_similarity_and_clustering.ipynb) | [topics](videos/02_ml_tasks/video_2_3_similarity_and_clustering.md) |
+| 2.4 | Decision trees: which questions to ask? | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/notebooks/02_ml_tasks/04_decision_trees/notebook_4_decision_trees.ipynb) | [topics](videos/02_ml_tasks/video_2_4_decision_trees.md) |
+| 2.5 | Generation: what comes next? | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/notebooks/02_ml_tasks/05_generation_or_sequence_prediction/notebook_5_generation_sequence_prediction.ipynb) | [topics](videos/02_ml_tasks/video_2_5_generation.md) |
+| 2.6 | Putting the pieces together | – | [topics](videos/02_ml_tasks/video_2_6_putting_the_pieces_together.md) |
+| 3.1 | First ML pipeline, part 1: the problem and the data | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/notebooks/03_full_pipeline/from_data_to_decisions_first_ml_pipeline.ipynb) | [topics](videos/03_full_pipeline/video_3_1_problem_and_data.md) |
+| 3.2 | Part 2: numbers, baseline, model | same notebook | [topics](videos/03_full_pipeline/video_3_2_numbers_baseline_model.md) |
+| 3.3 | Part 3: is the model good? | same notebook | [topics](videos/03_full_pipeline/video_3_3_is_the_model_good.md) |
 
 Video links will be added here as each episode goes up on [the YouTube channel](https://www.youtube.com/@joelvazquez-AI).
 
@@ -80,7 +80,7 @@ ml-for-language-technology/
 |   |-- 00_getting_started/
 |   |-- 02_ml_tasks/
 |   `-- 03_full_pipeline/
-|-- scripts/          narration scripts for every video, scene by scene
+|-- videos/           what each video covers: key topics and words to know
 |-- videos/           slide decks used in the videos
 |-- playgrounds/      interactive pages (git playground)
 |-- docs/             roadmap, papers series, recommended videos
@@ -123,7 +123,7 @@ Mainly Language Technology / Computational Linguistics students who know some Py
 
 ## Licence and credits
 
-- **Code:** [MIT](LICENSE). **Everything else** (notebook text, scripts, slides, docs, videos): [CC BY 4.0](LICENSE-CONTENT.md). Reuse it in your own teaching; just give credit.
+- **Code:** [MIT](LICENSE). **Everything else** (notebook text, video topics, slides, docs, videos): [CC BY 4.0](LICENSE-CONTENT.md). Reuse it in your own teaching; just give credit.
 - **Mushroom data** (full pipeline notebook): Mushroom [Dataset]. (1981). UCI Machine Learning Repository. https://doi.org/10.24432/C5959T, licensed under CC BY 4.0.
 
 ## Status
