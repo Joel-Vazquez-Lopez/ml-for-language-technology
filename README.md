@@ -10,11 +10,14 @@ The goal is not to replace a full ML course. It is to make the first contact wit
 
 **Try git without breaking anything:** [open the git playground](https://joel-vazquez-lopez.github.io/ml-for-language-technology/playgrounds/git/) (runs in your browser, nothing to install)
 
+**Recommended videos:** [beginner-friendly videos by other creators](docs/recommended-videos.md), matched to each episode
+
 ## Start here
 
 1. Watch **Episode 0** (git and GitHub) and **Episode 0.9** (Jupyter notebooks).
 2. Open [`notebook_0_your_first_notebook.ipynb`](notebooks/00_getting_started/notebook_0_your_first_notebook.ipynb) in Colab, using the button in the table below. Nothing to install.
 3. Then follow the videos in order. Each one points to its notebook.
+4. Want another explanation of an idea? Check the [recommended videos](docs/recommended-videos.md) for that episode.
 
 ## The student bridge (Layer 1)
 
@@ -35,8 +38,6 @@ The goal is not to replace a full ML course. It is to make the first contact wit
 | 3.3 | Part 3: is the model good? | same notebook | [script](scripts/03_full_pipeline/video_3_3_is_the_model_good.md) |
 
 Video links will be added here as each episode goes up on [the YouTube channel](https://www.youtube.com/@joelvazquez-AI).
-
-Want another angle on an idea? [Recommended videos](docs/recommended-videos.md) lists beginner-friendly videos by other creators, matched to each episode.
 
 The five task notebooks are intentionally small. Each one shows a different kind of answer an ML system can give:
 
