@@ -13,6 +13,39 @@ Every deep episode follows the same six steps:
 
 Each episode gets a notebook (from-scratch version, library check, three exercises) and one or two shorts.
 
+## Layer 1.5 · Task deep dives, no maths needed
+
+Each of the five task types gets a deeper series that stays intuition first: every idea shown in code and pictures, with the maths pointed to in Layer 2 for anyone curious. Classification goes first.
+
+### Shared episodes
+
+Five of the six follow one thread, from counting words to how a transformer reads context, and build one small search engine over the course notes along the way.
+
+| Episode | Topic | The idea, without maths |
+|---|---|---|
+| F.1 | Word counts | A text becomes a list of how often each word appears |
+| F.2 | TF-IDF | A word that appears everywhere tells you little; a rare word tells you a lot |
+| F.3 | BM25 | How search engines rank: the tenth mention of a word adds less than the first, and long documents should not win just by being long |
+| F.4 | Semantic embeddings | Texts with similar meaning get similar numbers, even with no words in common |
+| F.5 | Context and attention | A word's meaning depends on its neighbours; attention lets each word look at the others and mix in what matters |
+| F.6 | Is my model any good? | Test on unseen data, beat a simple baseline, notice overfitting |
+
+### Five parts per task
+
+1. How the real method works, intuitively
+2. A second method to compare it with
+3. The way of measuring success that fits this task
+4. Where it breaks: data problems and typical mistakes
+5. A real Language Technology case, with an optional maths appendix
+
+| Task | Real method | Compared with | Measuring success | LT case | Maths in Layer 2 |
+|---|---|---|---|---|---|
+| Classification | Naive Bayes | Logistic regression | Precision, recall, confusion matrix | Sentiment or language identification | Section 6 |
+| Regression | Linear regression | Nearest-neighbour regression | Size of the errors | How hard a text is to read | Sections 4 and 6 |
+| Similarity and clustering | Cosine similarity on TF-IDF | K-means | Silhouette score, reading the clusters | Grouping news, finding duplicate questions | Sections 6 and 8 |
+| Decision trees | One tree, step by step | Random forest | Accuracy against tree depth | Routing customer messages | Section 6 |
+| Generation | N-gram model | A small pretrained language model | Perplexity, explained as surprise | Predictive keyboard | Sections 8 to 10 |
+
 ## Layer 2 · Deep understanding
 
 ### Section 4 · The maths toolkit
