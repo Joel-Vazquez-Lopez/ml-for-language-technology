@@ -36,6 +36,8 @@ The goal is not to replace a full ML course. It is to make the first contact wit
 
 Video links will be added here as each episode goes up on [the YouTube channel](https://www.youtube.com/@joelvazquez-AI).
 
+Want another angle on an idea? [Recommended videos](docs/recommended-videos.md) lists beginner-friendly videos by other creators, matched to each episode.
+
 The five task notebooks are intentionally small. Each one shows a different kind of answer an ML system can give:
 
 | Notebook | Main question |
@@ -80,7 +82,7 @@ ml-for-language-technology/
 |-- scripts/          narration scripts for every video, scene by scene
 |-- videos/           slide decks used in the videos
 |-- playgrounds/      interactive pages (git playground)
-|-- docs/             roadmap and the papers series
+|-- docs/             roadmap, papers series, recommended videos
 |-- specializations/  community tracks, plus a template to start your own
 |-- CONTRIBUTING.md   how to ask, fix and build
 `-- requirements.txt
