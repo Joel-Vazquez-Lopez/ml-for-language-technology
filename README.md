@@ -23,7 +23,7 @@ The goal is not to replace a full ML course. It is to make the first contact wit
 
 | # | Video | Notebook | Topics |
 | --- | --- | --- | --- |
-| 0 | Git and GitHub, explained visually | – | [topics](videos/00_getting_started/episode_0_git_and_github.md) |
+| 0 | [Git and GitHub, explained visually](https://youtu.be/OGY4ru4S_bE) ▶ | – | [topics](videos/00_getting_started/episode_0_git_and_github.md) |
 | 0.5 | Everyday git commands (and the ones that can hurt) | [git playground](https://joel-vazquez-lopez.github.io/ml-for-language-technology/playgrounds/git/) | [topics](videos/00_getting_started/episode_0_5_everyday_git_commands.md) |
 | 0.9 | Jupyter notebooks: run your first cell | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/notebooks/00_getting_started/notebook_0_your_first_notebook.ipynb) | [topics](videos/00_getting_started/episode_0_9_jupyter_notebooks.md) |
 | 1 | What is machine learning? | – | [topics](videos/01_what_is_machine_learning/video_1_what_is_machine_learning.md) |

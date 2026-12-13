@@ -2,7 +2,7 @@
 
 Why every project needs version control, and the handful of git ideas you need to get the course material.
 
-**Watch:** [the YouTube channel](https://www.youtube.com/@joelvazquez-AI)  
+**Watch:** [Episode 0 on YouTube](https://youtu.be/OGY4ru4S_bE)  
 **Practice:** [the git playground](https://joel-vazquez-lopez.github.io/ml-for-language-technology/playgrounds/git/)
 
 ## What this video covers
