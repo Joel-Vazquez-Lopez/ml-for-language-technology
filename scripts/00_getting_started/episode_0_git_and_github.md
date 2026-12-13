@@ -128,7 +128,7 @@ That is all the git you need to follow this course. You do not need to memorise 
 
 ## 10. Next: notebooks
 
-In the next video, we will open the repository you just cloned and look at notebooks: what they are, how to run them, and the one mistake almost every beginner makes with them.
+Next, we look at a few more everyday git commands, including the ones that can hurt. Then we open the repository you just cloned and look at notebooks: what they are, how to run them, and the one mistake almost every beginner makes with them.
 
 After that, we finally start with the main question of this series: what is machine learning?
 
