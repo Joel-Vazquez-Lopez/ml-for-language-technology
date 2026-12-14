@@ -125,6 +125,7 @@ Mainly Language Technology / Computational Linguistics students who know some Py
 
 - **Code:** [MIT](LICENSE). **Everything else** (notebook text, video topics, slides, docs, videos): [CC BY 4.0](LICENSE-CONTENT.md). Reuse it in your own teaching; just give credit.
 - **Mushroom data** (full pipeline notebook): Mushroom [Dataset]. (1981). UCI Machine Learning Repository. https://doi.org/10.24432/C5959T, licensed under CC BY 4.0.
+- **Made with AI help:** [Claude](https://claude.ai) (Anthropic) was used to create the animations in the videos and to organize this repository.
 
 ## Status
 
