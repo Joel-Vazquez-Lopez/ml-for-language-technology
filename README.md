@@ -14,7 +14,7 @@ The goal is not to replace a full ML course. It is to make the first contact wit
 
 ## Start here
 
-1. Watch **Episode 0** (git and GitHub) and **Episode 0.9** (Jupyter notebooks).
+1. Watch [Episode 0](https://youtu.be/OGY4ru4S_bE) (git and GitHub), [Episode 0.5](https://youtu.be/32Ctzy1inVU) (everyday git commands) and [Episode 0.9](https://youtu.be/y9YDu2IWlXc) (Jupyter notebooks).
 2. Open [`notebook_0_your_first_notebook.ipynb`](notebooks/00_getting_started/notebook_0_your_first_notebook.ipynb) in Colab, using the button in the table below. Nothing to install.
 3. Then follow the videos in order. Each one points to its notebook.
 4. Want another explanation of an idea? Check the [recommended videos](docs/recommended-videos.md) for that episode.
@@ -25,7 +25,7 @@ The goal is not to replace a full ML course. It is to make the first contact wit
 | --- | --- | --- | --- |
 | 0 | [Git and GitHub, explained visually](https://youtu.be/OGY4ru4S_bE) ▶ | – | [topics](videos/00_getting_started/episode_0_git_and_github.md) |
 | 0.5 | [Everyday git commands (and the ones that can hurt)](https://youtu.be/32Ctzy1inVU) ▶ | [git playground](https://joel-vazquez-lopez.github.io/ml-for-language-technology/playgrounds/git/) | [topics](videos/00_getting_started/episode_0_5_everyday_git_commands.md) |
-| 0.9 | Jupyter notebooks: run your first cell | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/notebooks/00_getting_started/notebook_0_your_first_notebook.ipynb) | [topics](videos/00_getting_started/episode_0_9_jupyter_notebooks.md) |
+| 0.9 | [Jupyter notebooks: run your first cell](https://youtu.be/y9YDu2IWlXc) ▶ | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/notebooks/00_getting_started/notebook_0_your_first_notebook.ipynb) | [topics](videos/00_getting_started/episode_0_9_jupyter_notebooks.md) |
 | 1 | What is machine learning? | – | [topics](videos/01_what_is_machine_learning/video_1_what_is_machine_learning.md) |
 | 2.1 | Classification: which category? | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/notebooks/02_ml_tasks/01_classification/notebook_1_classification.ipynb) | [topics](videos/02_ml_tasks/video_2_1_classification.md) |
 | 2.2 | Regression: what number? | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Joel-Vazquez-Lopez/ml-for-language-technology/blob/main/notebooks/02_ml_tasks/02_regression/notebook_2_regression.ipynb) | [topics](videos/02_ml_tasks/video_2_2_regression.md) |
